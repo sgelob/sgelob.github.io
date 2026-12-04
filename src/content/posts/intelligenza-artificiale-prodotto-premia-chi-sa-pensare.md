@@ -31,9 +31,9 @@ L’IA da sola non ti farà la strategia di prodotto, la ricerca di mercato o le
 
 ## Quando manca il pensiero, si vede
 
-Conosco il caso di un product manager che, durante il periodo di prova, continuava a mandare documenti scritti dall’IA. Frasi giuste, struttura giusta, ma **nemmeno una decisione**: nessuna scelta, nessun perché, nessuna alternativa scartata. In poche settimane è stato chiaro che il ruolo richiedeva altro, e la collaborazione è finita lì.
+Mi è capitato di leggere documenti scritti dall’IA e mandati così com’erano. Frasi giuste, struttura giusta, ma **nemmeno una decisione**: nessuna scelta, nessun perché, nessuna alternativa scartata. Bastano poche pagine per accorgersene.
 
-Senza l’IA, credo, ci sarebbe voluto più tempo per accorgersene. In questo senso l’IA fa anche un favore: **rende visibile in fretta quello che prima restava nascosto** dietro una bella presentazione.
+Senza l’IA, credo, ci sarebbe voluto più tempo. In questo senso l’IA fa anche un favore: **rende visibile in fretta quello che prima restava nascosto** dietro una bella presentazione.
 
 Il rischio vale per chiunque. Se riempi i colleghi di documenti generati in automatico, senza un pensiero tuo dentro (in inglese lo chiamano *AI slop*), se ne accorgeranno. Un documento con dentro le tue scelte, anche imperfetto, fa invece andare avanti il lavoro di tutto il team.
 

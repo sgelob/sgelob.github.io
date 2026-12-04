@@ -76,6 +76,6 @@ Non ho dovuto aggiornare nessun plugin, e non ho nessun server da tenere d’occ
 
 Come è fatto il sito oggi, strumento per strumento, lo racconto nel [colophon](/colophon/).
 
-Un grazie speciale a Matteo Breda, mio collega di Carol, che mi ha suggerito Astro 🙂
+Un grazie speciale a Matteo Breda, che mi ha suggerito Astro 🙂
 
 *Hai anche tu un sito che cambia poco ma che continui ad aggiornare? [Scrivimi via email](mailto:44_tildes_agog@icloud.com) se stai pensando di semplificarlo.*
