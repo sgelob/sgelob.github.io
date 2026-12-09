@@ -15,6 +15,9 @@ const redirects = parse(readFileSync(new URL('./src/data/redirects.yaml', import
 const REDIRECT_PATHS = new Set(redirects.map((r) => r.from));
 // The search page is noindex too: its results are the pages the sitemap already lists.
 const NOINDEX_PATHS = new Set([...REDIRECT_PATHS, '/search/']);
+// Also noindex: the year and month archives of the blog (lists of posts the sitemap already lists one by one), the
+// page of each record and the page of each quote author (thin pages; /records/ and /quotes/ list them all).
+const ARCHIVE_PATH = /^\/(\d{4}\/(\d{2}\/)?|records\/(?!cd\/|vinyl\/)[^/]+\/|quote-author\/[^/]+\/)$/;
 
 // https://astro.build/config
 export default defineConfig({
@@ -31,5 +34,5 @@ export default defineConfig({
   // Video and slide players become click-to-play links (no third-party request before ▶), and every other embedded
   // <iframe> gets a title from its host, so none is announced as a bare "frame".
   markdown: { processor: satteri({ hastPlugins: [embedFacadesPlugin, iframeTitles] }) },
-  integrations: [sitemap({ filter: (page) => !NOINDEX_PATHS.has(decodeURI(new URL(page).pathname)) })],
+  integrations: [sitemap({ filter: (page) => { const path = decodeURI(new URL(page).pathname); return !NOINDEX_PATHS.has(path) && !ARCHIVE_PATH.test(path); } })],
 });

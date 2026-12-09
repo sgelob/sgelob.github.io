@@ -22,6 +22,7 @@ const { author, quotes: authorQuotes } = Astro.props;
   heading={author.name}
   description={`Inspirational quotes by ${author.name}.`}
   lang="en"
+  noindex
 >
   <a slot="meta" href="/quotes/"><span aria-hidden="true">←</span> All quotes</a>
   <QuoteList quotes={authorQuotes} headingLevel={false} />

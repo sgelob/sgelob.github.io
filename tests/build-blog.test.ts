@@ -51,6 +51,21 @@ describe('blog lists', () => {
     expect(html).toMatch(/<h1[^>]*>2016<\/h1>/);
   });
 
+  test('year and month archives are noindex and out of the sitemap, their posts stay in', () => {
+    for (const page of ['dist/2016/index.html', 'dist/2016/05/index.html']) expect(read(page)).toContain('<meta name="robots" content="noindex');
+    const xml = read('dist/sitemap-0.xml');
+    expect(xml).not.toContain('<loc>https://olegs.be/2016/</loc>');
+    expect(xml).not.toContain('<loc>https://olegs.be/2016/05/</loc>');
+    expect(xml).toMatch(/<loc>https:\/\/olegs\.be\/2016\/05\/[a-z0-9-]+\/<\/loc>/);
+  });
+
+  test('record and quote author pages are noindex and out of the sitemap, their index pages stay in', () => {
+    for (const page of ['dist/records/adele-21/index.html', 'dist/quote-author/anonim/index.html']) expect(read(page)).toContain('<meta name="robots" content="noindex');
+    const xml = read('dist/sitemap-0.xml');
+    expect(xml).not.toMatch(/<loc>https:\/\/olegs\.be\/(records\/(?!cd\/|vinyl\/)[^/<]+|quote-author\/[^/<]+)\/<\/loc>/);
+    for (const page of ['records/', 'records/vinyl/', 'records/cd/', 'quotes/']) expect(xml).toContain(`<loc>https://olegs.be/${page}</loc>`);
+  });
+
   test('category page has the category name as heading and only its posts', () => {
     const html = read('dist/category/wordpress/index.html');
     expect(html).toMatch(/<h1[^>]*>WordPress<\/h1>/);
