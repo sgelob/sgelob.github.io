@@ -27,6 +27,6 @@ const { posts } = Astro.props;
 const heading = formatMonthYear(posts[0]!.data.date, 'it');
 ---
 
-<Base title={pageTitle(heading, 'Blog')} lang="it">
+<Base title={pageTitle(heading, 'Blog')} lang="it" noindex>
   <PostList posts={posts} heading={heading} />
 </Base>

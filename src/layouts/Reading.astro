@@ -15,6 +15,8 @@ interface Props {
   section?: boolean;
   /** Index the article for the site search. */
   search?: SearchMarks;
+  /** Keep the page out of search engines (robots noindex). */
+  noindex?: boolean;
 }
 
 const { heading, section = false, search, ...base } = Astro.props;

@@ -21,6 +21,6 @@ interface Props {
 const { year, posts } = Astro.props;
 ---
 
-<Base title={pageTitle(year, 'Blog')} lang="it">
+<Base title={pageTitle(year, 'Blog')} lang="it" noindex>
   <PostList posts={posts} heading={year} />
 </Base>
