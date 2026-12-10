@@ -27,7 +27,8 @@ export const tripSchema = z.object({
   track: z.union([z.string().regex(/^[\w.-]+\.gpx$/), z.literal(false)]),
   // Approximate ends: the track keeps every point but starts about 1 km along the path (`npm run track -- … --approximate-ends`).
   approximateEnds: z.boolean().optional(),
-  links: z.array(z.object({ label: z.string(), url: z.url() })).optional(),
+  // http(s) only: a `javascript:` or `data:` URL would run in the page when clicked.
+  links: z.array(z.object({ label: z.string(), url: z.url({ protocol: /^https?$/ }) })).optional(),
   cover: z.string(),
   coverWidth: z.number().optional(),
   coverHeight: z.number().optional(),
@@ -39,7 +40,8 @@ export const tripSchema = z.object({
   .refine((t) => t.activity === 'ride' || t.bike === undefined, { message: 'bike is for rides only', path: ['bike'] })
   .refine((t) => t.track !== false || t.date.getDate() === 1, { message: 'a discreet trip (track: false) has its date on the 1st of the month', path: ['date'] })
   .refine((t) => t.track !== false || !t.links?.length, { message: 'a discreet trip (track: false) has no links', path: ['links'] })
-  .refine((t) => t.track !== false || !t.approximateEnds, { message: 'approximateEnds needs a track', path: ['approximateEnds'] });
+  .refine((t) => t.track !== false || !t.approximateEnds, { message: 'approximateEnds needs a track', path: ['approximateEnds'] })
+  .refine((t) => !t.approximateEnds || t.date.getDate() === 1, { message: 'a trip with approximate ends has its date on the 1st of the month', path: ['date'] });
 
 export type Trip = CollectionEntry<'outdoors'>;
 export type TripData = z.infer<typeof tripSchema>;
