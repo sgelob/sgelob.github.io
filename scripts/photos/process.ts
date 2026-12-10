@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import sharp from 'sharp';
 import { WIDTHS } from '../../src/lib/images';
 import { contentTypeFor, isRaster, listUploadFiles } from './files';
 import type { ObjectStore } from './r2';
@@ -73,11 +74,35 @@ async function findCollisions(uploadsDir: string, files: readonly string[], widt
   return { skip, errors };
 }
 
-/** Uploads every original under `uploadsDir` plus webp variants of the raster images (jpg too for covers), skipping keys the store already has. */
+/**
+ * New raster originals that still carry EXIF, XMP or IPTC: the camera, the exact time and often the GPS position.
+ * Originals are published unchanged, so these must be stripped first. Originals already in the store are not read again.
+ */
+async function findMetadata(uploadsDir: string, files: readonly string[], existing: ReadonlySet<string>): Promise<string[]> {
+  const errors: string[] = [];
+  for (const path of files.filter((p) => isRaster(p) && !existing.has(`uploads/${p}`))) {
+    let tags: string[];
+    try {
+      const meta = await sharp(readFileSync(join(uploadsDir, path))).metadata();
+      tags = (['exif', 'xmp', 'iptc'] as const).filter((k) => meta[k]);
+    } catch {
+      continue; // unreadable: the main pass reports it
+    }
+    if (tags.length) errors.push(`${path}: still carries ${tags.join(', ').toUpperCase()} metadata (camera, time, often GPS); strip it (ImageOptim) before uploading`);
+  }
+  return errors;
+}
+
+/**
+ * Uploads every original under `uploadsDir` plus webp variants of the raster images (jpg too for covers), skipping keys the store already has.
+ * Refuses the whole run, uploading nothing, when a new original still carries metadata.
+ */
 export async function processUploads(opts: ProcessOptions): Promise<ProcessResult> {
   const { uploadsDir, store, widths = WIDTHS, dryRun = false, jpgFor = new Set<string>(), log } = opts;
   const files = [...(opts.files ?? listUploadFiles(uploadsDir))];
   const existing = await store.listKeys('uploads/');
+  const metadata = await findMetadata(uploadsDir, files, existing);
+  if (metadata.length) return { files: files.length, uploaded: 0, skipped: 0, planned: 0, sizes: new Map(), errors: metadata };
   const collisions = await findCollisions(uploadsDir, files, widths);
   const result: ProcessResult = { files: files.length, uploaded: 0, skipped: 0, planned: 0, sizes: new Map(), errors: [...collisions.errors] };
 

@@ -23,7 +23,7 @@ UPLOADS_DIR=./olegs-be-data/uploads npm run photos -- --new <slug> <folder-with-
 
 This copies the photos into `UPLOADS_DIR/yyyy/mm/` (the local tree of originals, kept in sync with R2), uploads them with their 480, 960 and 1600 px variants, and writes `src/content/galleries/<slug>.md` with the photos in file-name order (natural order, so `shot 2` comes before `shot 10`). Every photo is renamed `<slug>-01.jpg`, `<slug>-02.jpg`, … so the URLs say what the photo belongs to and no camera or phone name reaches them; trips are named the same way. It refuses to overwrite an existing gallery file. Then edit the title, genre, country, cover and date, reorder the photos if you like, commit and push. It needs a `.env` with the R2 keys, see `.env.example`.
 
-- Originals are uploaded unchanged: the grid and the lightbox use the variants, but the original is what the no-JS link and old `/wp-content/uploads/` links serve. Export large camera files at 2400 px or less first.
+- Originals are uploaded unchanged: the grid and the lightbox use the variants, but the original is what the no-JS link and old `/wp-content/uploads/` links serve. Export large camera files at 2400 px or less first. A new original that still carries EXIF, XMP or IPTC (camera, time, often GPS) is refused and nothing is uploaded: strip it first (ImageOptim).
 - `cover` is an upload path, `yyyy/mm/file.jpg`, usually one of the gallery's photos.
 - `darkHeader: true` is for covers that are light at the top or bottom: the hero darkens them more under the nav and the title.
 
@@ -93,7 +93,7 @@ Variants are never upscaled: use `-960` only when the original is at least 960 p
 npm run photos -- --uploads <dir> [--dry-run]
 ```
 
-Uploads every original under `<dir>` (normally `UPLOADS_DIR`) unchanged, plus 480, 960 and 1600 px variants in webp and jpg, with keys `uploads/yyyy/mm/name-w.ext`; keys already in R2 are skipped, and no variant is wider than its original.
+Uploads every original under `<dir>` (normally `UPLOADS_DIR`) unchanged, plus 480, 960 and 1600 px variants in webp and jpg, with keys `uploads/yyyy/mm/name-w.ext`; keys already in R2 are skipped, and no variant is wider than its original. If a new raster original still carries EXIF, XMP or IPTC metadata, the run uploads nothing and lists those files.
 
 ```bash
 UPLOADS_DIR=./olegs-be-data/uploads npm run photos -- --fix-sizes
