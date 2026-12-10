@@ -119,7 +119,7 @@ describe('importRecords', () => {
   const release = (id: number, extra: object) => JSON.stringify({ id, genres: ['Electronic'], styles: ['Techno'], tracklist: [], videos: [], images: [], ...extra });
   const releases: Record<string, string> = {
     '101': release(101, {
-      images: [{ type: 'secondary', uri: 'https://img.test/101-back.jpg' }, { type: 'primary', uri: 'https://img.test/101.jpg' }],
+      images: [{ type: 'secondary', uri: 'https://i.discogs.com/101-back.jpg' }, { type: 'primary', uri: 'https://i.discogs.com/101.jpg' }],
       tracklist: [
         { position: 'A1', title: "Track's One", duration: '5:00', type_: 'track' },
         { position: '', title: 'Side B', duration: '', type_: 'heading' },
@@ -127,7 +127,7 @@ describe('importRecords', () => {
       ],
       videos: [{ title: "The Band - Track's One", uri: 'https://www.youtube.com/watch?v=abc' }, { title: 'Live somewhere', uri: 'https://www.youtube.com/watch?v=xyz' }],
     }),
-    '202': release(202, { images: [{ type: 'primary', uri: 'https://img.test/202.jpg' }], tracklist: [{ position: '1', title: 'Only', duration: '3:00', type_: 'track' }] }),
+    '202': release(202, { images: [{ type: 'primary', uri: 'https://i.discogs.com/202.jpg' }], tracklist: [{ position: '1', title: 'Only', duration: '3:00', type_: 'track' }] }),
   };
   const jpeg = readFileSync(new URL('./fixtures/sample-900x600.jpg', import.meta.url));
 
@@ -166,9 +166,24 @@ describe('importRecords', () => {
     expect(JSON.stringify(records)).not.toMatch(/Mint|Uncategorized|2013-01-13/); // none of the owner’s own fields
   });
 
+  test('a cover off the Discogs image host is not fetched, and reported', async () => {
+    const w = world();
+    const base2 = mkdtempSync(join(tmpdir(), 'records-'));
+    const saved = releases['202'];
+    releases['202'] = release(202, { images: [{ type: 'primary', uri: 'http://127.0.0.1:8080/admin.jpg' }] });
+    try {
+      const { records, problems } = await importRecords({ ...opts, uploadsDir: join(base2, 'uploads'), cacheDir: join(base2, 'cache'), fetch: w.fetch, store: w.store });
+      expect(w.calls.some((u) => u.includes('127.0.0.1'))).toBe(false);
+      expect(problems.join('\n')).toMatch(/202.*image host/);
+      expect(records.find((r) => r.slug === 'another-second')?.cover).toBeUndefined();
+    } finally {
+      releases['202'] = saved;
+    }
+  });
+
   test('a second run reads the cached releases and keeps the covers it already has', async () => {
     const w = world();
     await importRecords({ ...opts, fetch: w.fetch, store: w.store });
-    expect(w.calls.filter((u) => /releases\/(101|202)$|img\.test/.test(u))).toEqual([]);
+    expect(w.calls.filter((u) => /releases\/(101|202)$|\/\/i\.discogs\.com\//.test(u))).toEqual([]);
   });
 });

@@ -72,6 +72,16 @@ describe('komoot photos', () => {
     expect(readdirSync(dir).sort()).toEqual(['01.jpg', '02.jpg', '03.jpg']);
     expect(statSync(join(dir, '01.jpg')).size).toBe(jpeg.byteLength);
   });
+
+  test('download: a photo URL off Komoot’s photo host is refused before any request', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'komoot-dl-'));
+    const asked: string[] = [];
+    const bytes: FetchLike = async (url) => { asked.push(url); return { ok: true, status: 200, text: async () => '', arrayBuffer: async () => new ArrayBuffer(0) }; };
+    const image = { id: 9, src: 'http://192.168.1.10/snapshot.jpg', index: 1, createdAt: '', widthPx: 1, heightPx: 1 };
+    await expect(downloadKomootImages([image], dir, bytes)).rejects.toThrow(/photo host/);
+    await expect(downloadKomootImages([{ ...image, src: 'http://d2exd72xrrp1s7.cloudfront.net/www/x' }], dir, bytes)).rejects.toThrow(/photo host/);
+    expect(asked).toEqual([]);
+  });
 });
 
 describe('komoot login and paging', () => {

@@ -162,12 +162,19 @@ export async function fetchKomootImages(id: string, fetchImpl: FetchLike, auth?:
   return { images, total: Math.max(total, images.length) };
 }
 
+/** Where Komoot serves tour photos: a photo URL anywhere else is refused, so an API answer cannot point the download at another machine. */
+export const KOMOOT_PHOTO_HOST = 'd2exd72xrrp1s7.cloudfront.net';
+
 /** Downloads the photos into `dir` as `01.jpg`, `02.jpg`, … in tour order; returns the file names. */
 export async function downloadKomootImages(images: readonly KomootImage[], dir: string, fetchImpl: FetchLike, log?: (line: string) => void): Promise<string[]> {
   const { mkdirSync, writeFileSync } = await import('node:fs');
   const { join } = await import('node:path');
   mkdirSync(dir, { recursive: true });
   const pad = String(images.length).length > 2 ? 3 : 2;
+  for (const image of images) {
+    const url = URL.parse(image.src);
+    if (url?.protocol !== 'https:' || url.hostname !== KOMOOT_PHOTO_HOST) throw new Error(`Komoot photo ${image.id} is not on Komoot's photo host (${KOMOOT_PHOTO_HOST}): nothing downloaded`);
+  }
   const names: string[] = [];
   for (const [i, image] of images.entries()) {
     const res = await fetchImpl(image.src, { headers: { 'User-Agent': UA } });
