@@ -29,6 +29,14 @@ describe('tripSchema', () => {
     expect(() => tripSchema.parse({ ...base, track: false })).toThrow(/1st of the month/);
     expect(() => tripSchema.parse({ ...base, track: false, date: '2026-06-01', links: [{ label: 'Komoot', url: 'https://komoot.com/x' }] })).toThrow(/no links/);
   });
+  it('a trip with approximate ends has its date on the 1st', () => {
+    expect(() => tripSchema.parse({ ...base, approximateEnds: true })).toThrow(/1st of the month/);
+    expect(tripSchema.parse({ ...base, approximateEnds: true, date: '2026-06-01' }).approximateEnds).toBe(true);
+  });
+  it('a link is http or https: no javascript: or data: URL reaches the page', () => {
+    for (const url of ['javascript:alert(1)', 'data:text/html,x', 'ftp://example.com/x']) expect(() => tripSchema.parse({ ...base, links: [{ label: 'x', url }] })).toThrow();
+    expect(tripSchema.parse({ ...base, links: [{ label: 'Komoot', url: 'https://www.komoot.com/tour/1' }] }).links).toHaveLength(1);
+  });
 });
 
 describe('labels and paths', () => {
