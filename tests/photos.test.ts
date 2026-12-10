@@ -140,6 +140,36 @@ describe('processUploads', () => {
     );
     expect(keys.some((k) => k.startsWith('uploads/2012/08/b-') && k.endsWith('.jpg'))).toBe(false);
   });
+
+  const withExif = () => sharp(readFileSync(fixture('sample-900x600.jpg'))).withExif({ IFD0: { Make: 'Camera', Model: 'Phone' } }).jpeg().toBuffer();
+
+  test('a new original that still carries EXIF, XMP or IPTC is refused, and nothing is uploaded', async () => {
+    put(uploads, '2026/02/clean.jpg', fixture('sample-900x600.jpg'));
+    mkdirSync(join(uploads, '2026/02'), { recursive: true });
+    writeFileSync(join(uploads, '2026/02/camera.jpg'), await withExif());
+
+    const r = await processUploads({ uploadsDir: uploads, store, log });
+
+    expect(r.errors).toHaveLength(1);
+    expect(r.errors[0]).toContain('2026/02/camera.jpg');
+    expect(r.errors[0]).toMatch(/metadata/);
+    expect(store.puts).toEqual([]); // not even the clean photo: a gallery is never half uploaded
+
+    const dry = await processUploads({ uploadsDir: uploads, store, dryRun: true, log });
+    expect(dry.errors).toHaveLength(1);
+    expect(dry.planned).toBe(0);
+  });
+
+  test('an original already in the store is not checked again', async () => {
+    mkdirSync(join(uploads, '2015/03'), { recursive: true });
+    writeFileSync(join(uploads, '2015/03/old.jpg'), await withExif());
+    store.objects.set('uploads/2015/03/old.jpg', { body: Buffer.from('x'), contentType: 'image/jpeg' });
+
+    const r = await processUploads({ uploadsDir: uploads, store, log });
+
+    expect(r.errors).toEqual([]);
+    expect(store.puts).not.toContain('uploads/2015/03/old.jpg');
+  });
 });
 
 describe('scaffoldGallery', () => {
