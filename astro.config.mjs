@@ -4,6 +4,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { satteri } from '@astrojs/markdown-satteri';
 import { parse } from 'yaml';
+import { readableTokens } from './src/lib/code-contrast.ts';
 import { iframeTitles } from './src/lib/iframe-titles.ts';
 import { embedFacadesPlugin } from './src/lib/video-embeds.ts';
 
@@ -33,6 +34,8 @@ export default defineConfig({
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   // Video and slide players become click-to-play links (no third-party request before ▶), and every other embedded
   // <iframe> gets a title from its host, so none is announced as a bare "frame".
-  markdown: { processor: satteri({ hastPlugins: [embedFacadesPlugin, iframeTitles] }) },
+  // Code blocks keep Shiki's default theme, with token colours too faint on its background (comments) lightened to
+  // 4.5:1, as the accessibility scan of the deploy requires.
+  markdown: { processor: satteri({ hastPlugins: [embedFacadesPlugin, iframeTitles] }), shikiConfig: { transformers: [readableTokens] } },
   integrations: [sitemap({ filter: (page) => { const path = decodeURI(new URL(page).pathname); return !NOINDEX_PATHS.has(path) && !ARCHIVE_PATH.test(path); } })],
 });
