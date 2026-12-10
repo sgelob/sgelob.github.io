@@ -15,7 +15,7 @@ The terminal wizard (`npm run trip`) asks its questions on stdin. This is the sa
 
 ## 1. Fetch
 
-`npm run trip-fetch -- <link or id>` saves the tour's facts, GPX export and photos to `olegs-be-drafts/komoot/<id>/` (git-ignored) and prints the places along the route and where each photo was taken. A tour with no photos cannot be posted: a trip needs a cover. Say so and stop.
+`npm run trip-fetch -- <link or id>` saves the tour's facts, GPX export and photos to `olegs-be-drafts/komoot/<id>/` (git-ignored) and prints the places along the route and where each photo was taken. Points inside `PRIVACY_ZONE` are neither sent to the map service nor printed: they show as «inside the privacy zone». A tour with no photos cannot be posted: a trip needs a cover. Say so and stop.
 
 Look at every photo (`photos/NN.jpg`). Note what each shows; name a place only when the photo's position on the track and a map agree (a peak or a castle seen from there, a village it was taken in).
 
