@@ -14,3 +14,6 @@ olegs-be-drafts/
 
 # Design specs and implementation plans stay local (#24)
 docs/superpowers/
+
+# The threat model of the security audit stays local
+THREAT-MODEL.md
