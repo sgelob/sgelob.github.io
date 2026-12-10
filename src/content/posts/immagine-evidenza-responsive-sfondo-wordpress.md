@@ -20,7 +20,7 @@ Un modo per ottimizzare il caricamento delle immagini sui vari dispositivi, sare
 Nel template del mio tema WordPress ho scritto questo codice:
 
 ```php
-<?php // Get attachment image URLs
+<?php
   $thumb_full = wp_get_attachment_image_src( get_post_thumbnail_id($post->ID), 'full' );
   $thumb_large = wp_get_attachment_image_src( get_post_thumbnail_id($post->ID), 'large' );
   $thumb_medium = wp_get_attachment_image_src( get_post_thumbnail_id($post->ID), 'medium' );
