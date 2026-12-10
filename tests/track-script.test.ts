@@ -1,7 +1,7 @@
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { expect, test } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 import { writeTrack } from '../scripts/track';
 import { distanceKm, parseGpx } from '../src/lib/gpx';
 
@@ -57,4 +57,22 @@ test('writeTrack for a shared route writes no profile file', () => {
   const dir = mkdtempSync(join(tmpdir(), 'tracks-'));
   writeTrack(EXPORT, 'plain', dir, { privacyZone: null });
   expect(existsSync(join(dir, 'plain.profile.json'))).toBe(false);
+});
+
+afterEach(() => vi.unstubAllEnvs());
+
+test('writeTrack refuses to write when no privacy zone is given and PRIVACY_ZONE is not set', () => {
+  vi.stubEnv('PRIVACY_ZONE', '');
+  const dir = mkdtempSync(join(tmpdir(), 'tracks-'));
+  expect(() => writeTrack(EXPORT, 'no-zone', dir)).toThrow(/PRIVACY_ZONE/);
+  expect(existsSync(join(dir, 'no-zone.gpx'))).toBe(false);
+});
+
+test('writeTrack takes the privacy zone from PRIVACY_ZONE when none is given', () => {
+  const original = parseGpx(readFileSync(EXPORT, 'utf8'));
+  const zone = { lat: original[0].lat, lon: original[0].lon, radiusKm: 0.3 };
+  vi.stubEnv('PRIVACY_ZONE', `${zone.lat},${zone.lon},${zone.radiusKm}`);
+  const dir = mkdtempSync(join(tmpdir(), 'tracks-'));
+  const { path } = writeTrack(EXPORT, 'env-zone', dir);
+  for (const p of parseGpx(readFileSync(path, 'utf8'))) expect(distanceKm(p, zone)).toBeGreaterThan(zone.radiusKm);
 });
