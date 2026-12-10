@@ -32,6 +32,12 @@ interface Release {
 }
 
 const HEADERS = { 'User-Agent': 'olegs.be records import', Accept: 'application/json' };
+/** Where Discogs serves release images: a cover anywhere else is not fetched. */
+const DISCOGS_IMAGE_HOST = 'i.discogs.com';
+const isDiscogsImage = (uri: string): boolean => {
+  const url = URL.parse(uri);
+  return url?.protocol === 'https:' && url.hostname === DISCOGS_IMAGE_HOST;
+};
 const PAUSE = 2600;
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
@@ -95,7 +101,9 @@ export async function importRecords(opts: ImportOptions): Promise<{ records: Rec
       videos: extra,
     };
     const image = release?.images?.find((im) => im.type === 'primary') ?? release?.images?.[0];
-    if (image?.uri) {
+    if (image?.uri && !isDiscogsImage(image.uri)) {
+      problems.push(`release ${row.releaseId}: the cover is not on the Discogs image host (${DISCOGS_IMAGE_HOST}), not fetched`);
+    } else if (image?.uri) {
       const path = `${month}/record-${slugs[i]}.jpg`;
       const file = join(uploadsDir, path);
       if (!existsSync(file)) {

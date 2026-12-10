@@ -127,6 +127,7 @@ describe('processUploads', () => {
     expect(r.errors).toHaveLength(1);
     expect(r.errors[0]).toContain('2012/08/broken.jpg');
     expect(store.objects.has('uploads/2012/08/a-480.webp')).toBe(true);
+    expect(store.objects.has('uploads/2012/08/broken.jpg')).toBe(false); // checked before the original is put
   });
 
   test('covers get jpg variants too, for link previews and search results', async () => {

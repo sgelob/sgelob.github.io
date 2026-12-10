@@ -125,9 +125,9 @@ export async function processUploads(opts: ProcessOptions): Promise<ProcessResul
     try {
       const original = readFileSync(join(uploadsDir, path));
       const key = `uploads/${path}`;
+      const size = isRaster(path) ? await imageSize(original) : undefined; // a file that is not the image it claims to be is never uploaded
       await send(key, original, contentTypeFor(path));
-      if (isRaster(path)) {
-        const size = await imageSize(original);
+      if (size) {
         result.sizes.set(path, size);
         if (collisions.skip.has(path)) return;
         const formats = { jpg: jpgFor.has(path) };
