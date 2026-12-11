@@ -64,7 +64,7 @@ photos:
   - src: 2020/06/zorki-s-soviet-35mm-rangefinder-film-camera-14.jpg
     width: 2576
     height: 1932
-    alt: Open box with the buyer's notice inside the lid, beside the Zorki-S manual
+    alt: Open box with the buyer’s notice inside the lid, beside the Zorki-S manual
 ---
 
 - **Name:** “Зоркий-С”
@@ -79,4 +79,4 @@ A rangefinder made by KMZ in Krasnogorsk, near Moscow, from 1955 to 1958. It gre
 
 On these cameras the first two digits of the serial number give the year, so 57210765 points to 1957. Like the FED, it loads from below: the base plate comes off with a twist of the lock, marked ОТКР and ЗАКР, open and closed. It still has its brown leather case, with Зоркий pressed into the lens bulge.
 
-It also came with its original box and manual. The lid carries a torch and a ribbon marked 1957, the year Moscow hosted the World Festival of Youth and Students, and the KMZ logo under the name. Inside the lid, a notice to the buyer asks to check that everything listed in the camera's passport is there, to have the shop stamp the passport with the date of sale, and gives one year of free repairs for factory defects.
+It also came with its original box and manual. The lid carries a torch and a ribbon marked 1957, the year Moscow hosted the World Festival of Youth and Students, and the KMZ logo under the name. Inside the lid, a notice to the buyer asks to check that everything listed in the camera’s passport is there, to have the shop stamp the passport with the date of sale, and gives one year of free repairs for factory defects.
