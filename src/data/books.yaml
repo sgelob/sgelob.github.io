@@ -175,6 +175,10 @@
     - title: Going Responsive
       author: Karen Mcgrane
       year: 2015
+      cover:
+        src: 2026/12/book-going-responsive.jpg
+        width: 641
+        height: 1000
     - title: Responsible Responsive Design
       author: Scott Jehl
       year: 2014
@@ -199,6 +203,10 @@
     - title: Demystifying Public Speaking
       author: Lara Hogan
       year: 2016
+      cover:
+        src: 2026/12/book-demystifying-public-speaking.jpg
+        width: 647
+        height: 1000
     - title: Inspired
       author: Marty Cagan
       year: 2008
@@ -243,6 +251,10 @@
         height: 500
     - title: Building a Device Lab
       author: Destiny Montague & Lara Hogan
+      cover:
+        src: 2026/12/book-building-a-device-lab.jpg
+        width: 675
+        height: 1000
     - title: Design for Real Life
       author: Eric Meyer & Sara Wachter-Boettcher
       year: 2016
@@ -324,6 +336,10 @@
     - title: The Joy of Less, A Minimalist Living Guide
       author: Francine Jay
       year: 2013
+      cover:
+        src: 2026/12/book-the-joy-of-less-a-minimalist-living-guide.jpg
+        width: 750
+        height: 1000
     - title: Reinventing Organizations
       author: Frederic Laloux
       year: 2014
@@ -340,6 +356,10 @@
         height: 500
     - title: Manage Your Day-to-Day
       author: 99U
+      cover:
+        src: 2026/12/book-manage-your-day-to-day.jpg
+        width: 715
+        height: 1000
     - title: Continuous Discovery Habits
       author: Teresa Torres
       year: 2021
@@ -458,6 +478,10 @@
     - title: Made in Italy?
       author: Giuseppe Iorio
       year: 2018
+      cover:
+        src: 2026/12/book-made-in-italy.jpg
+        width: 699
+        height: 1000
     - title: Lying
       author: Sam Harris
       year: 1985
@@ -513,6 +537,10 @@
       review: /2025/03/recensione-surviving-change-at-work-vanessa-gennarelli/
     - title: Lizard Optimization
       author: Gojko Adzic
+      cover:
+        src: 2026/12/book-lizard-optimization.jpg
+        width: 1000
+        height: 1000
     - title: Everyday Information Architecture
       author: Lisa Maria Marquis
       year: 2019
@@ -521,9 +549,17 @@
         width: 300
         height: 425
     - title: "The Best of Lenny’s Newsletter: Volume 1"
+      cover:
+        src: 2026/12/book-the-best-of-lenny-s-newsletter-volume-1.jpg
+        width: 670
+        height: 1000
     - title: Flexible Typesetting
       author: Tim Brown
       year: 2018
+      cover:
+        src: 2026/12/book-flexible-typesetting.jpg
+        width: 647
+        height: 1000
     - title: Going Offline
       author: Jeremy Keith
       year: 2018
@@ -540,6 +576,10 @@
         height: 500
     - title: Le 7 regole per avere successo
       author: Stephen Covey
+      cover:
+        src: 2026/12/book-le-7-regole-per-avere-successo.jpg
+        width: 673
+        height: 1000
     - title: How to Talk So Kids Will Listen & Listen So Kids Will Talk
       author: Adele Faber, Elaine Mazlish
       year: 1980
@@ -577,6 +617,10 @@
         height: 500
     - title: L’uomo e la terra. Luci e ombre.
       author: Edward Burtynsky
+      cover:
+        src: 2026/12/book-l-uomo-e-la-terra-luci-e-ombre.jpg
+        width: 856
+        height: 1000
     - title: Product Management for UX People
       author: Christian Crumlish
       year: 2022
@@ -614,6 +658,10 @@
         height: 475
     - title: The Strategy Activation Playbook
       author: Aric Wood
+      cover:
+        src: 2026/12/book-the-strategy-activation-playbook.jpg
+        width: 1000
+        height: 889
     - title: The New CSS Layout
       author: Rachel Andrew
       year: 2017
@@ -637,10 +685,22 @@
         height: 500
     - title: Crescere i bambini con la comunicazione nonviolenta
       author: Marshall B. Rosenberg
+      cover:
+        src: 2026/12/book-crescere-i-bambini-con-la-comunicazione-nonviolenta.jpg
+        width: 618
+        height: 1000
     - title: Authentic communication
       author: Alexei Ivanov, Sveta Shedina
+      cover:
+        src: 2026/12/book-authentic-communication.jpg
+        width: 1000
+        height: 1000
     - title: The Ameriguns
       author: Gabriele Galimberti
+      cover:
+        src: 2026/12/book-the-ameriguns.jpg
+        width: 796
+        height: 1000
     - title: Click! How to Encourage Clicks Without Shady Tricks
       author: Paul Boag
       year: 2020
@@ -651,9 +711,17 @@
     - title: Responsible JavaScript
       author: Jeremy Wagner
       year: 2021
+      cover:
+        src: 2026/12/book-responsible-javascript.jpg
+        width: 647
+        height: 1000
     - title: SEO For Everyone
       author: Rebekah Baggs & Chris Corak
       year: 2021
+      cover:
+        src: 2026/12/book-seo-for-everyone.jpg
+        width: 647
+        height: 1000
     - title: Better Onboarding
       author: Krystal Higgins
       year: 2021
@@ -664,6 +732,10 @@
     - title: Sustainable Web Design
       author: Tom Greenwood
       year: 2021
+      cover:
+        src: 2026/12/book-sustainable-web-design.jpg
+        width: 647
+        height: 1000
     - title: Progressive Web Apps
       author: Jason Grigsby
       year: 2018
@@ -1017,6 +1089,10 @@
     - title: Front-End Style Guides
       author: Anna Debenham
       year: 2013
+      cover:
+        src: 2026/12/book-front-end-style-guides.jpg
+        width: 666
+        height: 1000
     - title: Product Leadership
       author: Richard Banfield, Martin Eriksson & Nate Walkingshaw
       year: 2017
