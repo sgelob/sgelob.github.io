@@ -1498,6 +1498,10 @@
     - title: The $1 Prototype
       author: Greg Nudelman
       year: 2015
+      cover:
+        src: 2026/12/book-the-1-prototype.jpg
+        width: 667
+        height: 1000
     - title: Lean UX
       author: Jeff Gothelf & Josh Seiden
       year: 2012
