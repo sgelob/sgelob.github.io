@@ -1265,8 +1265,16 @@
         height: 900
     - title: Getting Paid Well To Do What You Love
       author: Cory Miller
+      cover:
+        src: 2026/12/book-getting-paid-well-to-do-what-you-love.jpg
+        width: 625
+        height: 1000
     - title: "The Entrepreneurial Adventure: Is It For You?"
       author: Cory Miller
+      cover:
+        src: 2026/12/book-the-entrepreneurial-adventure-is-it-for-you.jpg
+        width: 773
+        height: 1000
     - title: Digital Adaptation
       author: Paul Boag
       year: 2014
@@ -1298,6 +1306,10 @@
     - title: Connect The Dots
       author: Paul Jun
       year: 2014
+      cover:
+        src: 2026/12/book-connect-the-dots.jpg
+        width: 625
+        height: 1000
     - title: Come imparare una cosa al giorno e non invecchiare mai
       author: Roberto Vacca
       cover:
@@ -1305,11 +1317,23 @@
         width: 585
         height: 900
     - title: "The Smashing Book: A Career On The Web – On The Road To Success"
+      cover:
+        src: 2026/12/book-the-smashing-book-a-career-on-the-web-on-the-road-to-success.jpg
+        width: 342
+        height: 365
     - title: Le 22 immutabili leggi del marketing
       author: Al Ries & Jack Trout
+      cover:
+        src: 2026/12/book-le-22-immutabili-leggi-del-marketing.jpg
+        width: 653
+        height: 1000
     - title: "Style: Writing from the UnderGround"
       author: IGTimes
       year: 1996
+      cover:
+        src: 2026/12/book-style-writing-from-the-underground.jpg
+        width: 1000
+        height: 880
     - title: "M.C. Escher: Grafica e Disegni"
       author: Taschen
       year: 1996
@@ -1398,6 +1422,10 @@
     - title: USA On The Road
       author: Insight Guides
       year: 2016
+      cover:
+        src: 2026/12/book-usa-on-the-road.jpg
+        width: 667
+        height: 1000
     - title: You Only Live Once
       author: Lonely Planet
       year: 2023
@@ -1407,6 +1435,10 @@
         height: 500
     - title: Strengths Finder 2.0
       author: Gallup
+      cover:
+        src: 2026/12/book-strengths-finder-2-0.jpg
+        width: 624
+        height: 1000
     - title: Poke the Box
       author: Seth Godin
       year: 2013
@@ -1562,6 +1594,10 @@
     - title: Lean Websites
       author: Barbara Bermes
       year: 2015
+      cover:
+        src: 2026/12/book-lean-websites.jpg
+        width: 762
+        height: 1000
     - title: The Shape of Design
       author: Frank Chimero
       year: 2012
@@ -1586,6 +1622,10 @@
     - title: Digging Into WordPress
       author: Chris Coyier & Jeff Starr
       year: 2011
+      cover:
+        src: 2026/12/book-digging-into-wordpress.jpg
+        width: 590
+        height: 472
     - title: Essential Zen Habits
       author: Leo Babauta
       year: 2015
@@ -1952,6 +1992,10 @@
     - title: Evocations of Italy
       author: Pavel Muratov
       year: 1911
+      cover:
+        src: 2026/12/book-evocations-of-italy.jpg
+        width: 213
+        height: 300
     - title: The Idiot
       author: Fyodor Dostoevsky
       year: 1869
@@ -1981,8 +2025,16 @@
         width: 128
         height: 205
     - title: 5 минут на размышление
+      cover:
+        src: 2026/12/book-5.jpg
+        width: 594
+        height: 879
     - title: Живу беспокойно…
       author: Евгений Шварц
+      cover:
+        src: 2026/12/book-book.jpg
+        width: 240
+        height: 387
     - title: Thinking, Fast and Slow
       author: Daniel Kahneman
       year: 2011
@@ -2049,6 +2101,10 @@
     - title: Visual Teams
       author: David Sibbet
       year: 2011
+      cover:
+        src: 2026/12/book-visual-teams.jpg
+        width: 500
+        height: 352
     - title: Flow
       author: Mihaly Csikszentmihalyi
       year: 1990
@@ -2108,9 +2164,17 @@
     - title: Principles
       author: Ray Dalio
       year: 2017
+      cover:
+        src: 2026/12/book-principles.jpg
+        width: 403
+        height: 600
     - title: Blue Ocean Strategy
       author: W. Chan Kim & Renée Mauborgne
       year: 2005
+      cover:
+        src: 2026/12/book-blue-ocean-strategy.jpg
+        width: 633
+        height: 1000
     - title: What to Think About Machines That Think
       author: John Brockman
       year: 2015
@@ -2267,6 +2331,10 @@
     - title: Music and the Brain
       author: Are Brean & Geir Olve Skeie
       year: 2019
+      cover:
+        src: 2026/12/book-music-and-the-brain.jpg
+        width: 676
+        height: 1000
     - title: Aligned
       author: Bruce McCarthy & Melissa Appel
       cover:
