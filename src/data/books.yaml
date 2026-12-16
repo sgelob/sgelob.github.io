@@ -527,6 +527,10 @@
       review: /2025/02/recensione-job-moves-bernstein-horn-moesta/
     - title: A Pocket Guide to Front-End Style Guides
       author: Anna Debenham
+      cover:
+        src: 2026/12/book-a-pocket-guide-to-front-end-style-guides.jpg
+        width: 318
+        height: 471
     - title: Surviving Change at Work
       author: Vanessa Gennarelli
       year: 2023
@@ -765,11 +769,23 @@
         height: 480
     - title: Product-Led Onboarding
       author: Ramli John
+      cover:
+        src: 2026/12/book-product-led-onboarding.jpg
+        width: 647
+        height: 1000
     - title: Epic Alignment
       author: Nils Janse
+      cover:
+        src: 2026/12/book-epic-alignment.jpg
+        width: 656
+        height: 1000
     - title: Hiring Product Managers
       author: Kate Leto
       year: 2020
+      cover:
+        src: 2026/12/book-hiring-product-managers.jpg
+        width: 625
+        height: 1000
     - title: Leaders Eat Last
       author: Simon Sinek
       year: 1900
@@ -835,6 +851,10 @@
         height: 500
     - title: Scandinavian Style at Home
       author: Allan Torp
+      cover:
+        src: 2026/12/book-scandinavian-style-at-home.jpg
+        width: 763
+        height: 1000
     - title: The Team That Managed Itself
       author: Christina Wodtke
       year: 2019
@@ -864,6 +884,10 @@
         height: 500
     - title: The Workshopper Playbook
       author: Jonathan Courtney
+      cover:
+        src: 2026/12/book-the-workshopper-playbook.jpg
+        width: 700
+        height: 1000
     - title: Escaping the Build Trap
       author: Melissa Perri
       year: 2018
@@ -874,6 +898,10 @@
       review: /2021/06/recensione-escaping-build-trap-melissa-perri/
     - title: Fifty Quick Ideas To Improve Your Retrospectives
       author: Tom Roden & Ben Williams
+      cover:
+        src: 2026/12/book-fifty-quick-ideas-to-improve-your-retrospectives.jpg
+        width: 1000
+        height: 1000
     - title: 97 Things Every Scrum Practitioner Should Know
       author: Gunther Verheyen
       year: 2020
@@ -981,6 +1009,10 @@
         height: 500
     - title: The New York Times Explorer Cities & Towns
       author: Barbara Ireland
+      cover:
+        src: 2026/12/book-the-new-york-times-explorer-cities-towns.jpg
+        width: 739
+        height: 1000
     - title: Minimal Film
       author: Matteo Civaschi
       year: 2018
@@ -1011,6 +1043,10 @@
         height: 199
     - title: The Growth Handbook
       author: Intercom
+      cover:
+        src: 2026/12/book-the-growth-handbook.jpg
+        width: 776
+        height: 1000
     - title: The Innovator’s Solution
       author: Clayton M. Christensen & Michael E. Raynor
       year: 2003
@@ -1063,6 +1099,10 @@
     - title: A Practical Guide to Managing Web Projects
       author: Breandan Knowlton
       year: 2012
+      cover:
+        src: 2026/12/book-a-practical-guide-to-managing-web-projects.jpg
+        width: 645
+        height: 1000
     - title: Make Space
       author: Scott Doorley & Scott Witthoft
       year: 2011
@@ -1086,6 +1126,10 @@
         height: 475
     - title: Data-Informed Product Design
       author: Pamela Pavliscak
+      cover:
+        src: 2026/12/book-data-informed-product-design.jpg
+        width: 667
+        height: 1000
     - title: Front-End Style Guides
       author: Anna Debenham
       year: 2013
@@ -1124,11 +1168,27 @@
       review: /2017/06/recensione-user-experience-revolution-paul-boag/
     - title: The Ultimate Guide to Starting a Freelance Web Design Business
       author: Cory Miller
+      cover:
+        src: 2026/12/book-the-ultimate-guide-to-starting-a-freelance-web-design-business.jpg
+        width: 667
+        height: 1000
     - title: The Ultimate Guide to Remote Work
       author: Zapier
+      cover:
+        src: 2026/12/book-the-ultimate-guide-to-remote-work.jpg
+        width: 600
+        height: 780
     - title: Thinking in JavaScript
       author: Aravind Shenoy
+      cover:
+        src: 2026/12/book-thinking-in-javascript.jpg
+        width: 318
+        height: 397
     - title: "The Smashing Book 6: New Frontiers In Web Design"
+      cover:
+        src: 2026/12/book-the-smashing-book-6-new-frontiers-in-web-design.jpg
+        width: 481
+        height: 698
     - title: "The Smashing Book 5: Real-Life Responsive Web Design – Part 2"
       cover:
         src: 2026/11/book-the-smashing-book-5-real-life-responsive-web-design-part-2.jpg
@@ -1146,6 +1206,10 @@
         width: 338
         height: 500
     - title: "The Smashing Book 3: Redesign The Web"
+      cover:
+        src: 2026/12/book-the-smashing-book-3-redesign-the-web.jpg
+        width: 638
+        height: 1000
     - title: The Smashing Book 2
       year: 2011
       cover:
@@ -1158,6 +1222,10 @@
         width: 598
         height: 900
     - title: "The Smashing Book: Performance Optimization – Techniques And Strategies"
+      cover:
+        src: 2026/12/book-the-smashing-book-performance-optimization-techniques-and-strategies.jpg
+        width: 342
+        height: 365
     - title: The Mobile Web Handbook
       author: Peter-Paul Koch
       cover:
@@ -1165,8 +1233,16 @@
         width: 600
         height: 777
     - title: "The Smashing Book: The Mobile Book"
+      cover:
+        src: 2026/12/book-the-smashing-book-the-mobile-book.jpg
+        width: 687
+        height: 1000
     - title: I Want To Hire You But Your Resume Sucks
       author: Cory Miller
+      cover:
+        src: 2026/12/book-i-want-to-hire-you-but-your-resume-sucks.jpg
+        width: 400
+        height: 500
     - title: Grow
       author: Jim Stengel
       year: 2011
