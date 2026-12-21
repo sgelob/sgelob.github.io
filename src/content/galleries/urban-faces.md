@@ -145,6 +145,10 @@ photos:
     width: 1932
     height: 2576
     alt: Purple tiled frowning face above the door of an electrical substation in Paris
+  - src: 2026/12/castiglione-sassi-maddalena-superga-05.jpg
+    width: 2048
+    height: 1536
+    alt: White chapel with two round windows for eyes and an arched portico for a mouth
 ---
 
 😬 🙂 😶 🙁 😮
