@@ -65,6 +65,9 @@ categories:
   - slug: events
     name: Events
     description: "Note e resoconti da meetup e conferenze: dai meetup del Turin Web Performance Group agli eventi su prodotto, UX e innovazione."
+  - slug: music
+    name: Music
+    description: "La musica elettronica che ascolto da quando ero ragazzo: riviste, classifiche, dischi, flyer e selezioni."
   - slug: organization
     name: Organization
     short: Org
