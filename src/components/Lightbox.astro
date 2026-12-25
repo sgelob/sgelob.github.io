@@ -32,6 +32,7 @@
       import('photoswipe'),
       loadStyle(),
     ]);
+    const it = document.documentElement.lang === 'it';
     const lightbox = new PhotoSwipeLightbox({
       gallery: '.justified',
       children: 'a.ph',
@@ -39,16 +40,16 @@
       // A solid backdrop: at the default 0.8 the page's text shows through behind the caption.
       bgOpacity: 1,
       // Become each button's title and aria-label.
-      arrowPrevTitle: 'Previous photo',
-      arrowNextTitle: 'Next photo',
-      closeTitle: 'Close (Esc)',
+      arrowPrevTitle: it ? 'Foto precedente' : 'Previous photo',
+      arrowNextTitle: it ? 'Foto successiva' : 'Next photo',
+      closeTitle: it ? 'Chiudi (Esc)' : 'Close (Esc)',
       zoomTitle: 'Zoom',
     });
     // PhotoSwipe's role="dialog" has no name: `uiRegister` fires once the root element exists,
     // before it is added to the page, so the dialog is named when focus moves into it.
     lightbox.on('uiRegister', () => {
       const root = lightbox.pswp?.element;
-      root?.setAttribute('aria-label', 'Photo viewer');
+      root?.setAttribute('aria-label', it ? 'Visualizzatore di foto' : 'Photo viewer');
       root?.setAttribute('aria-modal', 'true');
     });
     // The counter ("3 / 81") is updated on every `change`: as a live region, ← and → are announced.

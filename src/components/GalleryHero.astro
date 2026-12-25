@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { gallery } = Astro.props;
-const { title, cover, country, genre, date, photos, darkHeader } = gallery.data;
+const { title, cover, country, genre, date, photos, darkHeader, lang } = gallery.data;
 const size = coverSize(gallery);
 // The cover is decorative when the grid shows it again; otherwise this is its only appearance.
 const coverAlt = photos.some((photo) => photo.src === cover) ? '' : title;
@@ -18,6 +18,6 @@ const coverAlt = photos.some((photo) => photo.src === cover) ? '' : title;
 <Hero title={title} cover={cover} width={size?.width} height={size?.height} coverAlt={coverAlt} darkHeader={darkHeader} crumb={{ section: { label: 'Photos', href: '/photos/' }, kind: 'Gallery' }}>
   <a href={`/photos/country/${country}/`}>{countryName(country)}</a>{' '}
   <a href={`/photos/genre/${genre}/`}>{genreName(genre)}</a>{' '}
-  <span>{formatMonthYear(date, 'en')}</span>{' '}
-  <span>{photos.length} photos</span>
+  <span>{formatMonthYear(date, lang)}</span>{' '}
+  <span>{photos.length} {lang === 'it' ? 'foto' : 'photos'}</span>
 </Hero>

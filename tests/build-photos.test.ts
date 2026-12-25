@@ -2,19 +2,19 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { count, read } from './helpers/dist';
 
-/** Galleries per genre slug, from the content folder. */
-function galleriesPerGenre(): Map<string, number> {
+/** Galleries per slug of a front matter field, from the content folder. */
+function galleriesPer(field: 'genre' | 'country'): Map<string, number> {
   const per = new Map<string, number>();
   for (const file of readdirSync('src/content/galleries')) {
-    const genre = /^genre: (\S+)/m.exec(readFileSync(`src/content/galleries/${file}`, 'utf8'))?.[1] ?? '';
-    per.set(genre, (per.get(genre) ?? 0) + 1);
+    const slug = new RegExp(`^${field}: (\\S+)`, 'm').exec(readFileSync(`src/content/galleries/${file}`, 'utf8'))?.[1] ?? '';
+    per.set(slug, (per.get(slug) ?? 0) + 1);
   }
   return per;
 }
 
 test('photos index: a section per genre, largest first, with up to 8 newest covers and a link to all', () => {
   const html = read('dist/photos/index.html');
-  const per = galleriesPerGenre();
+  const per = galleriesPer('genre');
   const expected = [...per.values()].reduce((sum, n) => sum + Math.min(n, 8), 0);
   expect(count(html, 'class="gallery-card"')).toBe(expected);
   expect(html).toContain('-480.webp 480w');
@@ -67,7 +67,7 @@ describe('photos pages', () => {
     const html = read('dist/photos/country/russia/index.html');
     expect(html).toContain('<title>Russia · Photos – Olegs Belousovs</title>');
     expect(html).toMatch(/<h1[^>]*>Russia<\/h1>/);
-    expect(count(html, 'class="gallery-card"')).toBe(21);
+    expect(count(html, 'class="gallery-card"')).toBe(galleriesPer('country').get('russia'));
     expect(html).not.toMatch(/<a href="\/photos\/(genre\/[^"]+\/)?" aria-current="page"/);
   });
 
