@@ -18,6 +18,8 @@ const galleries = defineCollection({
     coverWidth: z.number().optional(),
     coverHeight: z.number().optional(),
     darkHeader: z.boolean(),
+    /** The language of the title, the introduction and the alt texts. */
+    lang: lang.default('en'),
     seoTitle: z.string().optional(),
     seoDescription: z.string().optional(),
     oldSlugs: z.array(z.string()),

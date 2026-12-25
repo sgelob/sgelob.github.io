@@ -42,6 +42,8 @@ const gallery = props.gallery;
 const more = gallery && props.related && (props.related.by === 'country'
   ? { title: `More from ${countryName(gallery.data.country)}`, href: `/photos/country/${gallery.data.country}/`, link: `All from ${countryName(gallery.data.country)}` }
   : { title: `More ${genreName(gallery.data.genre)}`, href: `/photos/genre/${gallery.data.genre}/`, link: `All ${genreName(gallery.data.genre)}` });
+// The pager and the related block stay in English, as the nav: marked as such on a page in another language.
+const en = gallery?.data.lang === 'en' ? undefined : 'en';
 const { Content } = gallery ? await render(gallery) : { Content: undefined };
 // The search result row: a small cover (the 480 jpg, or the original of a narrower cover) and the meta line.
 const search = gallery && {
@@ -61,6 +63,7 @@ const search = gallery && {
   <Base
     title={gallery.data.seoTitle ? pageTitle(gallery.data.seoTitle) : pageTitle(gallery.data.title, 'Photos')}
     description={gallery.data.seoDescription ?? `Photos from ${gallery.data.title}: ${gallery.data.photos.length} photos.`}
+    lang={gallery.data.lang}
     ogImage={largestVariantUrl(gallery.data.cover, Math.min(1600, coverSize(gallery)?.width ?? 0))}
     overlayNav
     search={search}
@@ -70,12 +73,12 @@ const search = gallery && {
       <div class="body wrap"><Content />{hasEmbedFacade(gallery?.body) && <VideoEmbeds />}</div>
     )}
     <JustifiedGrid photos={gallery.data.photos} />
-    <nav class="pager wrap mono" aria-label="More galleries" data-pagefind-ignore>
+    <nav class="pager wrap mono" aria-label="More galleries" lang={en} data-pagefind-ignore>
       {props.next ? <a href={galleryPath(props.next)} rel="next"><span aria-hidden="true">←</span> <span class="visually-hidden">Older gallery: </span>{props.next.data.title}</a> : <span></span>}
       {props.prev && <a href={galleryPath(props.prev)} rel="prev"><span class="visually-hidden">Newer gallery: </span>{props.prev.data.title} <span aria-hidden="true">→</span></a>}
     </nav>
     {props.related && more && (
-      <section class="related" aria-labelledby="related" data-pagefind-ignore>
+      <section class="related" aria-labelledby="related" lang={en} data-pagefind-ignore>
         <SectionLabel id="related" title={more.title} href={more.href} link={more.link} />
         <GalleryGrid galleries={props.related.galleries} />
       </section>

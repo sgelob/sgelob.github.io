@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { gallery } = Astro.props;
-const { cover, country, date } = gallery.data;
+const { cover, country, date, lang } = gallery.data;
 
 const size = coverSize(gallery);
 ---
@@ -23,7 +23,7 @@ const size = coverSize(gallery);
     maxWidth={960}
   />
   <span class="caption mono">
-    <span class="title">{cardTitleOf(gallery.data)}</span>
+    <span class="title" lang={lang === 'en' ? undefined : lang}>{cardTitleOf(gallery.data)}</span>
     <span class="meta">{countryName(country)} · {date.getFullYear()}</span>
   </span>
 </a>
