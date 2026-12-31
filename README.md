@@ -83,6 +83,8 @@ Images: put the file in `UPLOADS_DIR/yyyy/mm/`, run `npm run photos -- --uploads
 
 Variants are never upscaled: use `-960` only when the original is at least 960 px wide, `-480` when it is narrower, and the original itself (`name.jpg`) below 480 px. A GIF is always linked as the original, or it loses its animation. `npm test` with `UPLOADS_DIR` set checks every variant the content references.
 
+A year-in-review post can draw its charts from data: put `<div data-year-chart="numbers" data-year="2026"></div>` on a line of its own (`numbers`, `climb`, `months`, `tracks`, or `profiles` with `data-trips="slug,slug"`). They become SVG at build time (`src/lib/year-charts.ts`); the monthly totals are in `src/data/outdoors-years.yaml`.
+
 ## Data files
 
 `src/data/*.yaml` holds the non-post content: the home page featured galleries (an empty list means 4 galleries picked at random each day by the scheduled rebuild) and the Photos intro, events, books, quotes, taxonomies and redirects.

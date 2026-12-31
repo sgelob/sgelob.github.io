@@ -1,0 +1,75 @@
+---
+// The styles of the charts in a year-in-review post (drawn by src/lib/year-charts.ts). Rendered only on pages that have one.
+---
+
+<style is:global>
+  .prose .year-chart { margin-block: 32px; }
+
+  .year-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+  .year-chart figcaption { margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+  .year-chart :is(.axis, .label) { font-family: var(--font-mono); font-size: 10.5px; fill: var(--muted); }
+
+  .year-chart .label { font-size: 12px; fill: var(--fg); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+
+  .year-chart .guide { stroke: var(--rule); stroke-width: 1; }
+
+  .year-chart .base { stroke: #444; stroke-width: 1; }
+
+  .year-chart .line { fill: none; stroke: var(--fg); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+
+  .year-chart .area { fill: rgb(236 236 236 / 0.08); }
+
+  .year-chart .dot { fill: var(--fg); stroke: var(--bg); stroke-width: 2; }
+
+  .year-chart .hit { fill: transparent; }
+
+  .year-chart .hit:hover { fill: rgb(236 236 236 / 0.08); }
+
+  /* Bike in the text colour, foot in the muted one: apart by lightness, so no hue has to be told from another. */
+  .year-months path.ride { fill: var(--fg); }
+  .year-months path.hike { fill: var(--muted); }
+
+  .year-key { display: flex; gap: 20px; margin-bottom: 16px; color: var(--muted); }
+  .year-key span::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 2px; background: var(--muted); }
+  .year-key .ride::before { background: var(--fg); }
+
+  .year-numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; }
+  .year-numbers > div { padding-top: 14px; border-top: 1px solid var(--rule); }
+  .year-numbers > div { display: grid; grid-template-rows: auto auto 1fr; }
+  .year-numbers dt { grid-row: 2; color: var(--fg); }
+  .year-numbers dd { display: contents; }
+  .year-numbers b { grid-row: 1; font-size: 40px; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
+  .year-numbers dd span { grid-row: 3; margin-top: 6px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+
+  .prose .year-months + details { margin-top: -12px; font-size: 15px; }
+  .year-months + details summary { padding-block: 8px; color: var(--muted); cursor: pointer; }
+  .year-months + details summary:hover { color: var(--fg); }
+  .year-months + details :is(td, th:not(:first-child)) { text-align: right; font-variant-numeric: tabular-nums; }
+  .year-months + details th { font-weight: 400; color: var(--muted); }
+
+  .prose .year-profiles ul,
+  .prose .year-tracks :is(ol, ul) { margin: 0; padding: 0; list-style: none; }
+  .prose .year-profiles li + li { margin-top: 20px; }
+  .year-profiles li p { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; margin-bottom: 8px; font-size: 15px; }
+  .year-profiles li .mono { color: var(--muted); }
+
+  .prose .year-tracks ol > li { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: center; margin: 0; padding-block: 4px; border-top: 1px solid var(--rule); }
+  .year-tracks ol .mono { color: var(--muted); }
+  .year-tracks ul { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+  .prose .year-tracks ul > li { margin: 0; }
+  .prose .year-tracks li a.year-track { display: block; border: 0; }
+  .year-track path { fill: none; stroke: var(--fg); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .year-track.hike path { stroke: var(--muted); }
+  .year-track:is(:hover, :focus-visible) { background: rgb(236 236 236 / 0.12); }
+
+  @media (max-width: 719px) {
+    .year-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+    .year-numbers b { font-size: 32px; }
+    .year-chart .axis { font-size: 15px; }
+    .year-chart .label { font-size: 17px; }
+    .prose .year-tracks ol > li { grid-template-columns: 32px minmax(0, 1fr); }
+    .year-tracks ul { gap: 2px; }
+  }
+</style>
