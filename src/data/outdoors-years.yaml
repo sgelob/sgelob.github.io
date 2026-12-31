@@ -1,0 +1,20 @@
+# The totals of a year outdoors, for the charts of its recap post (src/lib/year-charts.ts). They count every recorded
+# trip, published here or not, so they are typed in from the recording app and never go finer than a month.
+# One row per month, January first: bike trips, trips on foot, kilometres, metres of climb.
+2026:
+  hours: 304
+  weeks: 53
+  countries: [Italia, Francia, Regno Unito]
+  months:
+    - { rides: 5, hikes: 2, km: 257.3, climb: 7283 }
+    - { rides: 4, hikes: 1, km: 153, climb: 5700 }
+    - { rides: 5, hikes: 1, km: 149, climb: 5473 }
+    - { rides: 6, hikes: 2, km: 182.4, climb: 5935 }
+    - { rides: 6, hikes: 2, km: 240.8, climb: 7437 }
+    - { rides: 7, hikes: 1, km: 191, climb: 6325 }
+    - { rides: 5, hikes: 1, km: 184.5, climb: 6920 }
+    - { rides: 3, hikes: 9, km: 203.8, climb: 4281 }
+    - { rides: 5, hikes: 1, km: 236.5, climb: 6344 }
+    - { rides: 5, hikes: 0, km: 263.6, climb: 7112 }
+    - { rides: 3, hikes: 4, km: 163.9, climb: 3895 }
+    - { rides: 4, hikes: 5, km: 129.9, climb: 3809 }

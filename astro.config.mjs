@@ -7,6 +7,7 @@ import { parse } from 'yaml';
 import { readableTokens } from './src/lib/code-contrast.ts';
 import { iframeTitles } from './src/lib/iframe-titles.ts';
 import { embedFacadesPlugin } from './src/lib/video-embeds.ts';
+import { yearChartsPlugin } from './src/lib/year-charts.ts';
 
 // Redirect stubs and the search page are noindex pages, so they stay out of the sitemap. Read with fs: the `?raw`
 // import of src/lib/redirects.ts does not work here. `from` keeps raw Unicode; sitemap URLs are
@@ -36,6 +37,6 @@ export default defineConfig({
   // <iframe> gets a title from its host, so none is announced as a bare "frame".
   // Code blocks keep Shiki's default theme, with token colours too faint on its background (comments) lightened to
   // 4.5:1, as the accessibility scan of the deploy requires.
-  markdown: { processor: satteri({ hastPlugins: [embedFacadesPlugin, iframeTitles] }), shikiConfig: { transformers: [readableTokens] } },
+  markdown: { processor: satteri({ hastPlugins: [embedFacadesPlugin, iframeTitles, yearChartsPlugin] }), shikiConfig: { transformers: [readableTokens] } },
   integrations: [sitemap({ filter: (page) => { const path = decodeURI(new URL(page).pathname); return !NOINDEX_PATHS.has(path) && !ARCHIVE_PATH.test(path); } })],
 });
